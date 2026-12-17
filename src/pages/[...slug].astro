@@ -156,10 +156,11 @@ const tools = [
   { id: 'intmouse' as const, name: 'INTmouse', img: '/img/intmouse-preview.webp', c: '#7dd3fc', hover: '#a5e4fd', tag: lang === 'pl' ? 'Multi-PC input' : 'Multi-PC input', href: TOOL_URL.intmouse, more: urlFor('intmouse', lang) },
   { id: 'pliki' as const, name: 'pliki.vxh.pl', img: '/img/pliki-preview.webp', c: '#22c55e', hover: '#4ade80', tag: lang === 'pl' ? 'Pliki przez WiFi' : 'Files over WiFi', href: TOOL_URL.pliki, more: urlFor('pliki', lang) },
   { id: 'chat' as const, name: 'chat.vxh.pl', img: '/img/chat-preview.webp', c: '#8b5cf6', hover: '#a78bfa', tag: lang === 'pl' ? 'Czat E2E' : 'E2E chat', href: TOOL_URL.chat, more: urlFor('chat', lang) },
+  { id: 'linki' as const, name: 'linki.vxh.pl', img: '/img/linki-preview.svg', c: '#f472b6', hover: '#f9a8d4', tag: lang === 'pl' ? 'Link tree dla twórców' : 'Link tree for creators', href: TOOL_URL.linki, more: '' },
   { id: 'fpsblindtest' as const, name: 'FPS Blind Test', img: '/img/fpsblindtest-preview.webp', c: '#22d3ee', hover: '#67e8f9', tag: lang === 'pl' ? 'Test monitora' : 'Monitor test', href: lang === 'en' ? TOOL_URL.fpsblindtestEn : TOOL_URL.fpsblindtest, more: urlFor('fpsblindtest', lang) },
 ];
 // Main streaming tools get the big cards; the rest has its own section under the recommendation.
-const OTHER_TOOLS = ['pliki', 'chat', 'fpsblindtest'];
+const OTHER_TOOLS = ['pliki', 'chat', 'linki', 'fpsblindtest'];
 const mainTools = tools.filter((t) => !OTHER_TOOLS.includes(t.id));
 const otherTools = tools.filter((t) => OTHER_TOOLS.includes(t.id));
 const toolDesc = {
@@ -170,6 +171,7 @@ const toolDesc = {
   intmouse: { pl: 'Jedna mysz i klawiatura na kilku PC w LAN. Schowek, pliki, hasło.', en: 'One mouse and keyboard across PCs on your LAN. Clipboard, files, password.' },
   pliki: { pl: 'Pliki między telefonem a komputerem w tej samej WiFi. P2P, bez aplikacji i bez chmury.', en: 'Files between phone and computer on the same WiFi. Peer-to-peer, no app, no cloud.' },
   chat: { pl: 'Prywatne pokoje na hasło z szyfrowaniem E2E. Bez konta, wiadomości nie są zapisywane.', en: 'Private password rooms with end-to-end encryption. No account, messages are not stored.' },
+  linki: { pl: 'Strona z linkami dla twórców (link tree). Własny adres /twoja_nazwa, logowanie z obowiązkowym 2FA, układy i motywy (Main dark i własny), animowane tło, sekcja partnerów z grafikami, kategorie linków.', en: 'A link page for creators (link tree). Your own /your_name address, sign-in with mandatory 2FA, layouts and themes (Main dark and custom), animated background, a partners section with graphics, link categories.' },
   fpsblindtest: { pl: 'Ślepy test płynności: zgadnij FPS albo wybierz płynniejszą animację. Także w 3D.', en: 'Blind smoothness test: guess the FPS or pick the smoother animation. 3D modes too.' },
 };
 const toolCta = {
@@ -180,6 +182,7 @@ const toolCta = {
   intmouse: lang === 'pl' ? 'Otwórz intmouse.vxh.pl' : 'Open intmouse.vxh.pl',
   pliki: lang === 'pl' ? 'Wyślij plik' : 'Send a file',
   chat: lang === 'pl' ? 'Otwórz czat' : 'Open the chat',
+  linki: lang === 'pl' ? 'Otwórz linki.vxh.pl' : 'Open linki.vxh.pl',
   fpsblindtest: lang === 'pl' ? 'Zacznij test' : 'Start the test',
 };
 const heroH1 = id === 'home' ? (lang === 'pl' ? 'Darmowe dodatki na Twój stream' : 'Free add-ons for your stream') : page.h1;
@@ -240,7 +243,7 @@ const shotAlt = page.app === 'faceit'
     {id === 'home' && (
       <section class="more-tools" aria-labelledby="more-tools-h">
         <div class="sect-head"><h2 id="more-tools-h">{lang === 'pl' ? 'Inne narzędzia' : 'More tools'}</h2><small>{otherTools.length}</small></div>
-        <p class="more-lead">{lang === 'pl' ? 'Darmowe narzędzia w przeglądarce od tego samego autora: pliki przez WiFi, prywatny czat i test płynności monitora.' : 'Free browser tools from the same author: files over WiFi, private chat and a monitor smoothness test.'}</p>
+        <p class="more-lead">{lang === 'pl' ? 'Darmowe narzędzia w przeglądarce od tego samego autora: pliki przez WiFi, prywatny czat, link tree dla twórców i test płynności monitora.' : 'Free browser tools from the same author: files over WiFi, private chat, a link tree for creators and a monitor smoothness test.'}</p>
         <div class="cards cards-sm">
           {otherTools.map((t) => (
             <article class="card" style={`--c:${t.c}`}>
@@ -251,7 +254,7 @@ const shotAlt = page.app === 'faceit'
                 <p>{toolDesc[t.id][lang]}</p>
                 <div class="btns">
                   <a class="cta" style={`--btn:${t.c};--btn-h:${t.hover};--btn-text:${t.id === 'chat' ? '#fff' : '#0b0e13'}`} href={t.href} rel="noopener">{toolCta[t.id]}</a>
-                  <a class="cta alt" href={t.more}>{lang === 'pl' ? 'Dowiedz się więcej' : 'Learn more'}</a>
+                  {t.more && <a class="cta alt" href={t.more}>{lang === 'pl' ? 'Dowiedz się więcej' : 'Learn more'}</a>}
                 </div>
               </div>
             </article>
