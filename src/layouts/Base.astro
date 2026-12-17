@@ -33,6 +33,10 @@ const nav: NavNode[] = [
     { href: TOOL_URL.overlaysGuide, label: lang === 'pl' ? 'Jak dodać do OBS' : 'OBS setup guide (PL)', ext: true },
     { href: TOOL_URL.overlaysRepo, label: 'GitHub', ext: true },
   ] },
+  { key: 'linki', label: 'linki.vxh.pl', logo: '/img/logos/linki.svg', items: [
+    { href: TOOL_URL.linki, label: lang === 'pl' ? 'Otwórz linki.vxh.pl' : 'Open linki.vxh.pl', ext: true },
+    { href: TOOL_URL.linki + 'skullboypl', label: lang === 'pl' ? 'Przykładowa strona' : 'Example page', ext: true },
+  ] },
   { key: 'lol', label: ui.nav.lol, logo: '/img/logos/lol.svg', items: [
     { id: 'lol', label: L.overview },
     { id: 'lolLayouts', label: L.layouts },
@@ -56,7 +60,6 @@ const nav: NavNode[] = [
     { href: TOOL_URL.pliki, label: lang === 'pl' ? 'Wyślij plik' : 'Send a file', ext: true },
     { id: 'chat', logo: '/img/logos/chat.svg', label: 'chat.vxh.pl' },
     { href: TOOL_URL.chat, label: lang === 'pl' ? 'Otwórz czat' : 'Open the chat', ext: true },
-    { href: TOOL_URL.linki, logo: '/img/logos/linki.svg', label: 'linki.vxh.pl', ext: true },
     { id: 'fpsblindtest', logo: '/img/logos/fps.svg', label: 'FPS Blind Test' },
     { href: lang === 'en' ? TOOL_URL.fpsblindtestEn : TOOL_URL.fpsblindtest, label: lang === 'pl' ? 'Zacznij test FPS' : 'Start the FPS test', ext: true },
   ] },
