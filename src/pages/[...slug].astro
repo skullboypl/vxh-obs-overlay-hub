@@ -151,16 +151,16 @@ if (page.kind === 'article' && !page.app && steps.length) {
 const tools = [
   { id: 'faceit' as const, name: 'FACEIT Banner Studio', img: '/img/faceit-preview.webp', c: '#ff5900', hover: '#ff7424', tag: 'CS2', href: TOOL_URL.faceit, more: urlFor('faceit', lang) },
   { id: 'overlays' as const, name: 'VXH Overlays', img: '/img/overlays-preview.webp', c: '#a855f7', hover: '#b977f9', tag: 'Browser Source', href: TOOL_URL.overlays, more: urlFor('overlays', lang) },
+  { id: 'linki' as const, name: 'linki.vxh.pl', img: '/img/linki-preview.svg', c: '#f472b6', hover: '#f9a8d4', tag: lang === 'pl' ? 'Link tree dla twórców' : 'Link tree for creators', href: TOOL_URL.linki, more: '' },
   { id: 'lol' as const, name: 'LoL Banner Studio', img: '/img/lol-preview.webp', c: '#eb3d4d', hover: '#f25a68', tag: 'League of Legends', href: TOOL_URL.lol, more: urlFor('lol', lang) },
   { id: 'livedelay' as const, name: 'LiveDelay', img: '/img/livedelay-preview.webp', c: '#ff3b2f', hover: '#ff5a4f', tag: lang === 'pl' ? 'Wtyczka OBS + aplikacja' : 'OBS plugin + app', href: lang === 'en' ? TOOL_URL.livedelayEn : TOOL_URL.livedelay, more: urlFor('livedelay', lang) },
   { id: 'intmouse' as const, name: 'INTmouse', img: '/img/intmouse-preview.webp', c: '#7dd3fc', hover: '#a5e4fd', tag: lang === 'pl' ? 'Multi-PC input' : 'Multi-PC input', href: TOOL_URL.intmouse, more: urlFor('intmouse', lang) },
   { id: 'pliki' as const, name: 'pliki.vxh.pl', img: '/img/pliki-preview.webp', c: '#22c55e', hover: '#4ade80', tag: lang === 'pl' ? 'Pliki przez WiFi' : 'Files over WiFi', href: TOOL_URL.pliki, more: urlFor('pliki', lang) },
   { id: 'chat' as const, name: 'chat.vxh.pl', img: '/img/chat-preview.webp', c: '#8b5cf6', hover: '#a78bfa', tag: lang === 'pl' ? 'Czat E2E' : 'E2E chat', href: TOOL_URL.chat, more: urlFor('chat', lang) },
-  { id: 'linki' as const, name: 'linki.vxh.pl', img: '/img/linki-preview.svg', c: '#f472b6', hover: '#f9a8d4', tag: lang === 'pl' ? 'Link tree dla twórców' : 'Link tree for creators', href: TOOL_URL.linki, more: '' },
   { id: 'fpsblindtest' as const, name: 'FPS Blind Test', img: '/img/fpsblindtest-preview.webp', c: '#22d3ee', hover: '#67e8f9', tag: lang === 'pl' ? 'Test monitora' : 'Monitor test', href: lang === 'en' ? TOOL_URL.fpsblindtestEn : TOOL_URL.fpsblindtest, more: urlFor('fpsblindtest', lang) },
 ];
 // Main streaming tools get the big cards; the rest has its own section under the recommendation.
-const OTHER_TOOLS = ['pliki', 'chat', 'linki', 'fpsblindtest'];
+const OTHER_TOOLS = ['pliki', 'chat', 'fpsblindtest'];
 const mainTools = tools.filter((t) => !OTHER_TOOLS.includes(t.id));
 const otherTools = tools.filter((t) => OTHER_TOOLS.includes(t.id));
 const toolDesc = {
@@ -228,8 +228,8 @@ const shotAlt = page.app === 'faceit'
                 <h3>{t.name}</h3>
                 <p>{toolDesc[t.id][lang]}</p>
                 <div class="btns">
-                  <a class="cta" style={`--btn:${t.c};--btn-h:${t.hover};--btn-text:${t.id === 'intmouse' || t.id === 'pliki' || t.id === 'fpsblindtest' ? '#0b0e13' : '#fff'}`} href={t.href} rel={t.id === 'faceit' || t.id === 'lol' ? undefined : 'noopener'}>{toolCta[t.id]}</a>
-                  <a class="cta alt" href={t.more}>{lang === 'pl' ? 'Dowiedz się więcej' : 'Learn more'}</a>
+                  <a class="cta" style={`--btn:${t.c};--btn-h:${t.hover};--btn-text:${t.id === 'intmouse' || t.id === 'linki' || t.id === 'pliki' || t.id === 'fpsblindtest' ? '#0b0e13' : '#fff'}`} href={t.href} rel={t.id === 'faceit' || t.id === 'lol' ? undefined : 'noopener'}>{toolCta[t.id]}</a>
+                  {t.more && <a class="cta alt" href={t.more}>{lang === 'pl' ? 'Dowiedz się więcej' : 'Learn more'}</a>}
                 </div>
               </div>
             </article>
@@ -243,7 +243,7 @@ const shotAlt = page.app === 'faceit'
     {id === 'home' && (
       <section class="more-tools" aria-labelledby="more-tools-h">
         <div class="sect-head"><h2 id="more-tools-h">{lang === 'pl' ? 'Inne narzędzia' : 'More tools'}</h2><small>{otherTools.length}</small></div>
-        <p class="more-lead">{lang === 'pl' ? 'Darmowe narzędzia w przeglądarce od tego samego autora: pliki przez WiFi, prywatny czat, link tree dla twórców i test płynności monitora.' : 'Free browser tools from the same author: files over WiFi, private chat, a link tree for creators and a monitor smoothness test.'}</p>
+        <p class="more-lead">{lang === 'pl' ? 'Darmowe narzędzia w przeglądarce od tego samego autora: pliki przez WiFi, prywatny czat i test płynności monitora.' : 'Free browser tools from the same author: files over WiFi, private chat and a monitor smoothness test.'}</p>
         <div class="cards cards-sm">
           {otherTools.map((t) => (
             <article class="card" style={`--c:${t.c}`}>
